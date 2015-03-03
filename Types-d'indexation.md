@@ -19,7 +19,7 @@
 
 ### <a name="intro"></a> Introduction
 
-Les sections qui suivent décrivent les indexeurs utilisés par docalist. C'est utile pour comprendre comment un champ est indexé, et parfois pour comprendre comment une [requête](Syntaxe-des-requêtes) sera interprétée par le moteur.
+Les sections qui suivent décrivent les indexeurs utilisés par docalist. C'est utile pour comprendre comment un champ est indexé, et parfois pour comprendre comment une [requête](Syntaxe-des-requêtes#term) sera interprétée par le moteur.
 
 ### <a name="text"></a> text
 
