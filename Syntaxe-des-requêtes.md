@@ -18,7 +18,7 @@ Il existe deux catégories de termes : les *termes isolés* et les *expressions
 
   Dans ce cas, le moteur recherche les documents qui contiennent, *de façon contiguë et dans l'ordre indiqué*, tous les mots composant l'expression recherchée.
 
-  > Remarque : vous devez utiliser les guillemets doubles standard également appelés guillemets droits (`" … "`). Les autres types de guillemets ne fonctionneront pas : guillemets français (`« … »`), anglais (`“ … ”`), allemands (`„ … “`) ou autres (`» … «`).
+  > Remarque : vous devez utiliser les guillemets doubles standard également appelés guillemets droits (`" … "`). Les autres types de guillemets ne fonctionneront pas : guillemets français (`« … »`), anglais (`“ … ”`), allemands (`„ … “`) ou autres (`» … «`).
 
 Dans les deux cas, le moteur recherchera le terme ou l'expression dans le ou les champs du document définis par l'administrateur comme [**champs de recherche par défaut**](#default-fields).
 
