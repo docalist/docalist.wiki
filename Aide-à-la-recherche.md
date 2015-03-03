@@ -1,6 +1,6 @@
 Le tableau suivant est une aide rapide sur la syntaxe à utiliser dans les requêtes de recherche docalist. Pour plus d'informations, consultez le [guide complet](Syntaxe-des-requêtes).
 
-| Pour..                                   | Taper...                                                                                         |
+| Pour..                                   | Saisissez...                                                                                         |
 |------------------------------------------|--------------------------------------------------------------------------------------------------|
 | Rechercher un mot                        | `atelier` (insensible aux accents, à la casse des caractères et aux variations)                  |
 | Rechercher une expression                | `"rapport d'activités"`                                                                          |
