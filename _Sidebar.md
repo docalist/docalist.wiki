@@ -1,5 +1,5 @@
 - [Accueil](Home)
-- [Syntaxe des requêtes](Aide-à-la-recherche)
+- [Interrogation](Aide-à-la-recherche)
   - [Aide rapide](Aide-à-la-recherche)
   - [Guide de référence](Syntaxe-des-requêtes)
   - [Liste des champs interrogeables](Liste-des-champ-interrogeables)
