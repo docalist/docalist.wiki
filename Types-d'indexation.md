@@ -19,11 +19,11 @@
 
 ### <a name="intro"></a> Introduction
 
-Les sections qui suivent décrivent les indexeurs utilisés par docalist. C'est utile poru comprendre comment un champ est indexé, et parfois pour comprendre comment une [requête](Syntaxe-des-requêtes) sera interprêtée par le moteur.
+Les sections qui suivent décrivent les indexeurs utilisés par docalist. C'est utile pour comprendre comment un champ est indexé, et parfois pour comprendre comment une [requête](Syntaxe-des-requêtes) sera interprétée par le moteur.
 
 ### <a name="text"></a> text
 
-> Rôle : indexation des mots présents dans un texte, pas de stemming (exemple : author)
+> Rôle : indexation des mots présents dans un texte, pas de [stemming](Syntaxe-des-requêtes#stemming) (exemple : `author`)
 
 Traitements effectués :
 - html_strip : suppression des tags html/xml
@@ -35,7 +35,7 @@ Traitements effectués :
 
 ### <a name="text-fr"></a> default-fr
 
-> Rôle : indexation des mots présents dans un texte avec stemming en français (exemple : titre, résumé, nom d'organisme...)
+> Rôle : indexation des mots présents dans un texte avec [stemming](Syntaxe-des-requêtes#stemming) en français (exemple : titre, résumé, nom d'organisme...)
 
 Traitements effectués :
 - html_strip : suppression des tags html/xml
@@ -50,7 +50,7 @@ Traitements effectués :
 
 ### <a name="filter"></a> filter
 
-> Rôle : permet de retrouver la valeur exacte d'un champ (exemples : filtres type, genre, media, auteur, mots-clés...)
+> Rôle : permet de retrouver la valeur exacte d'un champ (exemples : filtres type, genre, support, auteur, mots-clés...)
 
 Traitements effectués :
 - not_analyzed : aucun traitement n'est effectué, chacun des items présents dans le champ (chaque auteur, chaque mot-clé...) est stocké tel quel dans l'index.
@@ -76,9 +76,9 @@ Traitements effectués :
 > Rôle : indexation d'un champ contenant une date-heure précise (exemples : creation, lastupdate)
 
 Traitements effectués :
-- Le champ doit contenir une date au format : yyyy-MM-dd HH:mm:ss.
+- Le champ doit contenir une date au format : `yyyy-MM-dd HH:mm:ss`.
 - Les dates invalides sont ignorées (pas d'erreur, mais le champ n'est pas indexé).
-- En interne, la date indiquée est convertie en entier représentant le nombre de secondes écoulées depuis epoch. Cela permet de faire des [recherches par plages de dates](Syntaxe-des-requêtes#ranges) : `date:>valeur`, `date:<valeur`, `date:[début TO fin]`.
+- En interne, la date indiquée est convertie en entier représentant le nombre de secondes écoulées depuis [epoch](http://fr.wikipedia.org/wiki/Epoch). Cela permet de faire des [recherches par plages de dates](Syntaxe-des-requêtes#ranges) : `date:>valeur`, `date:<valeur`, `date:[début TO fin]`.
 
 
 
