@@ -6,6 +6,7 @@ La syntaxe utilisée permet de formuler des recherches de la plus simple (quels 
 
 ### <a name="toc"></a> Sommaire
 
+- [Référence rapide](#quickref)
 - [Rechercher un terme](#term)
 - [Les variations des mots sont ignorées (stemming)](#stemming)
 - [Troncature et joker](#wildcard)
@@ -22,6 +23,31 @@ La syntaxe utilisée permet de formuler des recherches de la plus simple (quels 
 - [Donner de l'importance à certains termes](#boost)
 - [Synonymes](#synonyms)
 - [Crédits](#credits)
+
+### <a name="quickref"></a> Référence rapide
+
+| Pour..                                   | Taper...                                                                                         |
+|------------------------------------------|--------------------------------------------------------------------------------------------------|
+| Rechercher un mot                        | `atelier` (insensible aux accents, à la casse des caractères et aux variations)                  |
+| Rechercher une expression                | `"rapport d'activités"`                                                                          |
+| Caractère joker                          | `renau?`, `a?e?ie?`                                                                              |
+| Troncature                               | `renau*`, `a*ier`                                                                                |
+| Spécifier le champ recherché             | `title:atelier`, `title:(atelier pédagogique)`, `title:"atelier pédagogique"`                    |
+| Rendre un terme obligatoire              | `+rapport`,  `+"atelier pédagogique" +(synthèse 2015)`                                           |
+| Exclure un terme                         | `-rapport`,  `-"atelier pédagogique" -(synthèse 2015)`                                           |
+| Combinatoire par défaut                  | Termes requis + 75% des termes optionnels                                                        |
+| Rechercher tous les documents            | `*`                                                                                              |
+| Rechercher les champs renseignés         | `_exists_:title`                                                                                 |
+| Rechercher les champs vides              | `_missing_:content`                                                                              |
+| Recherche par plages de valeurs          | `ref:>10`, `ref:>=10`, `ref:<10`, `ref:<=10`, `ref:[10 TO 20]`, `ref:[* TO 20]`, `ref:[10 TO *]` |
+| Mots-vides                               | Pas de mots-vides, tous les mots sont pris en compte (pour le moment).                           |
+| Recherche d'expression régulières        | `title:/p[ade]+gogi(qu)e/`                                                                   |
+| Recherche floue                          | `arport~`, `arport~3`                                                                            |
+| Recherche par proximité                  | `"rapport d'activité"~2`                                                                         |
+| Donner de l'importance à certains termes | `atelier^2 pédagogie`, `"atelier pédagogie"^2`, `(atelier pédagogie)^4`                          |
+| Synonymes                                | Pas de gestion de synonymes (pour le moment).                                                    |
+
+
 
 ### <a name="term"></a> Rechercher un terme
 
@@ -128,6 +154,8 @@ A mettre dans un fichier à part :
 
 Vous pouvez faire porter la recherche sur un champ spécifique en indiquant, devant le terme recherché, le nom du champ suivi du signe `:`. Par exemple, la requête `title:atelier` ne recherchera le terme `atelier` que dans le champ `title`.
 
+> Attention : pas d'espace, ni avant, ni après le signe `:`.
+
 Pour rechercher plusieurs termes au sein d'un champ particulier, vous devez utiliser des parenthèses. Par exemple : `title:(atelier pédagogique)`.
 
 > Attention : le nom de champ indiqué ne s'applique qu'au terme qui suit immédiatement le nom du champ. La requête `title:atelier pédagogique`, par exemple, recherchera `atelier` dans le champ `title` mais le mot `pédagogique` sera recherché dans tous les champs par défaut.
@@ -192,7 +220,7 @@ Par exemples, pour la requête `rapport annuel +"atelier pédagogique" +2015 -sy
 - le terme `synthèse` ne doit pas être présent
 - les termes `rapport` et `annuel` sont optionnels.
 
-Vous pouvez également utiliser les opérateurs `+` et `-` avec des noms de champs et des groupes parenthésés pour rendre obligatoires ou exlcure plusieurs termes en une seule fois : `rapport annuel +("atelier pédagogique" 2015) -title:(synthèse article)`
+Vous pouvez également utiliser les opérateurs `+` et `-` avec des noms de champs et des groupes parenthésés pour rendre obligatoires ou exclure plusieurs termes en une seule fois : `rapport annuel +("atelier pédagogique" 2015) -title:(synthèse article)`
 
 Le moteur de recherche gère également les opérateurs booléens classiques `AND`, `OR` et `NOT` :
 
@@ -202,8 +230,8 @@ Le moteur de recherche gère également les opérateurs booléens classiques `AN
 
 L'usage de ces opérateurs classiques est **déconseillé** car leur utilisation est *beaucoup plus compliquée à maîtriser* que `+` et `-` :
 
-- De manière générale, les opérateurs `+` et `-` n'affectent que le terme, l'expression ou le groupe parenthésé qui suit. 
-- Les opérateurs classiques, au contraire, affectent à la fois l'opérande qui précède et l'opérande qui suit. 
+- De manière générale, les opérateurs `+` et `-` n'affectent que le terme, l'expression ou le groupe parenthésé qui suit.
+- Les opérateurs classiques, au contraire, affectent à la fois l'opérande qui précède et l'opérande qui suit.
 - De ce fait, il faut tenir compte de la précédence des opérateurs (`NOT` est prioritaire sur `AND` qui est lui-même prioritaire sur `OR`) et utiliser des groupes parenthésés lorsqu'on veut modifier la précédence par défaut.
 - Enfin, les opérateurs `+` et `-` ont un plus grand "pouvoir d'expression" que les opérateurs classiques : une équation écrite avec les opérateurs classiques peut facilement être réécrite en utilisant les opérateurs `+` et `-` alors que l'inverse n'est pas toujours vrai.
 
@@ -279,7 +307,7 @@ Exemple : `statut:[brouillon to publié]`
 
 Le moteur de recherche supporte la recherche de termes basé sur des [expressions régulières](http://fr.wikipedia.org/wiki/Expression_rationnelle) en encadrant l'expression recherchée entre deux slashs.
 
-Par exemple : title:/p[eé]dagogi(e|que)s?/
+Par exemple : `title:/p[eé]dagogi(e|que)s?/`
 
 
 Consultez [cette page pour connaître la syntaxe supporté](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/query-dsl-regexp-query.html#regexp-syntax).
@@ -314,16 +342,16 @@ Dans une recherche par expression, tous les termes doivent apparaître exactemen
 
 De la même façon qu'une recherche floue nous permet d'indiquer la distance d'édition des caractères d'un mot, la recherche par proximité nous permet d'indiquer la distance d'édition des mots d'une expression.
 
-Exemple : `"rapport d'activité"~2` acceptera également l'expression `"rapport annuel d'activité"~2`.
+Exemple : la requête `"rapport d'activité"~2` trouvera également les documents contenant l'expression `"rapport annuel d'activité"`.
 
 
 
 ### <a name="boost"></a> Donner de l'importance à certains termes
 Utilisez l'opérateur de boost (`^`) pour donner plus d'importance à certains termes et augmenter la pertinence des documents contentant ces termes.
 
->`quick^2 fox`
+>`atelier^2 pédagogie`
 
-Utilisable pour les expressions (`"john smith"^2`) et pour les groupes parenthésés (`(foo bar)^4`).
+Utilisable pour les expressions (`"atelier pédagogie"^2`) et pour les groupes parenthésés (`(atelier pédagogie)^4`).
 
 
 ### <a name="synonyms"></a> Synonymes
