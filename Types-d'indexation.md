@@ -10,7 +10,7 @@
 - [filter](#filter)
 - [date](#date)
 - [date-heure](#datetime)
-- [long](#entier)
+- [entier](#long)
 - [suggest](#suggest)
 - [multi](#multichamp)
 - [raw](#raw)
