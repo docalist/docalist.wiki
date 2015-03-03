@@ -112,24 +112,7 @@ Par défaut, les termes présents dans la requête sont recherchés dans les *ch
 
 Une requête simple comme `atelier` sera ainsi traduite en interne par `champ1:atelier champ2:atelier ... champN:atelier` où *champ1*, *champ2* ... *champN* correspondent aux champs de recherche par défaut définis par l'administrateur.
 
-A mettre dans un fichier à part : 
-> Ainsi, pour une requête simple comme `atelier`, le terme sera recherché dans les champs :
-- `type` : type de la notice (article de périodique, livre, rapport...)
-- `genre` : nature du document (magasine, essai, documentaire...)
-- `media` : support du document (imprimé, électronique, dvd...)
-- `author` : personnes physiques auteurs du document
-- `organisation` : organismes auteurs du document
-- `title` : titre principal du document
-- `othertitle` : autres titres du document (variante, sous-titre, titre du dossier, acronyme...)
-- `translation` : traduction dans d'autres langues du titre principal du document
-- `journal` : titre du périodique
-- `number.issn` : numéro ISSN
-- `number.isbn` : numéro ISBN
-- `editor` : éditeur du document
-- `collection` : collection
-- `event` : événement
-- `content` : contenu du document (résumé, notes, etc.)
-- `topic` : mots-clés du document
+Consultez la page [**champs de recherche par défaut**](Champs-de-recherche-par-défaut) pour connaître la liste des champs interrogés en fonction du type de contenu recherché.
 
 
 ### <a name="fields"></a> Spécifier les champs recherchés
@@ -350,4 +333,3 @@ Auteur : Daniel Ménard - Docalist
 Ce document est basé en partie sur l'information qui figure dans les documents suivants :
 - [Elasticsearch - The Definitive Guide](http://www.elasticsearch.org/guide/en/elasticsearch/guide/current/index.html)
 - [Elasticsearch reference   1.4](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/index.html)
-
