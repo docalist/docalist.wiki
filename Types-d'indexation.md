@@ -44,7 +44,7 @@ Traitements effectués :
 - elision : suppression des élisions l,m,t,qu,n,s,j,d
 - light-stem-french : stemming "light" en français.
 
-> Remarque la seule différence par rapport à text, c'est le stemming qui est fait en plus.
+> Remarque la seule différence par rapport à [text](#text), c'est le stemming qui est fait en plus.
 
 
 
@@ -56,7 +56,7 @@ Traitements effectués :
 - not_analyzed : aucun traitement n'est effectué, chacun des items présents dans le champ (chaque auteur, chaque mot-clé...) est stocké tel quel dans l'index.
 - à l'interrogation, il faut rechercher la valeur exacte en respectant les majuscules/minuscules, les accents, les espaces et signes de ponctuation, etc.
 
-> En général, ce type d'index n'est pas utilisé directement par les humains, mais permet de construire des requêtes qui recherche vraiment la valeur exacte qui figure dans un champ (zéro flou). C'est ce qui est utilisé, par exemple, pour gérer les facettes ou les filtres dans les formulaires de recherche avancée.
+  > En général, ce type d'index n'est pas utilisé directement par les humains, mais permet de construire des requêtes qui recherche vraiment la valeur exacte qui figure dans un champ (zéro flou). C'est ce qui est utilisé, par exemple, pour gérer les facettes ou les filtres dans les formulaires de recherche avancée.
 
 
 
@@ -67,7 +67,7 @@ Traitements effectués :
 Traitements effectués :
 - Le champ doit contenir une date dans l'un des formats suivants : `yyyy-MM-dd`, `yyyy-MM`, `yyyyMMdd`, `yyyyMM`, `yyyy`.
 - Les dates invalides sont ignorées (pas d'erreur, mais le champ n'est pas indexé).
-- En interne, la date indiquée est convertie en entier représentant le nombre de secondes écoulées depuis epoch. Cela permet de faire des [recherches par plages de dates](Syntaxe-des-requêtes#ranges) : `date:>valeur`, `date:<valeur`, `date:[début TO fin]`.
+- En interne, la date indiquée est convertie en entier représentant le nombre de secondes écoulées depuis [epoch](http://fr.wikipedia.org/wiki/Epoch). Cela permet de faire des [recherches par plages de dates](Syntaxe-des-requêtes#ranges) : `date:>valeur`, `date:<valeur`, `date:[début TO fin]`.
 
 
 
