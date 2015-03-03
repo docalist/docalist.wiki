@@ -4,6 +4,25 @@ Le moteur de recherche reconnaît des équations de recherche dont la syntaxe es
 
 La syntaxe utilisée permet de formuler des recherches de la plus simple (quels sont les documents qui contiennent tel mot ?) à la plus élaborée (quels sont les articles publiés dans la revue Science entre 2010 et 2015 qui traitent de tel sujet ?).
 
+### <a name="toc"></a> Sommaire
+
+- [Rechercher un terme](#term)
+- [Les variations des mots sont ignorées (stemming)](#stemming)
+- [Troncature et joker](#wildcard)
+- [Champs de recherche par défaut](#default-fields)
+- [Spécifier les champs recherchés](#fields)
+- [Rechercher plusieurs termes](#operators)
+- [Rechercher tous les documents](#matchall)
+- [Recherche de champs vides ou de champs renseignés](#exists)
+- [Recherche par plages de valeurs](#ranges)
+- [Mots vides](#stopwords)
+- [Recherche d'expression régulières](#regexp)
+- [Recherche floue](#fuzzy)
+- [Recherche par proximité](#proximity)
+- [Donner de l'importance à certains termes](#boost)
+- [Synonymes](#synonyms)
+- [Crédits](#credits)
+
 ### <a name="term"></a> Rechercher un terme
 
 Dans sa version la plus simple, une requête contient simplement un *terme*.
@@ -38,8 +57,6 @@ Avant de lancer la recherche, le moteur **normalise les termes** afin de ne pas 
 
 Au final, le terme recherché est ramené à une forme de base en minuscules non accentuées. La recherche consiste alors à rechercher tous les documents qui contiennent des mots ayant la même forme de base.
 
-
-Pour rechercher plusieurs termes, il suffit de les mettre les uns à la suite des autres. Par exemple : `rapport "ateliers pédagogiques" 2015`. Les différents termes recherchés sont alors combinés en utilisant l'opérateur par défaut (cf. plus bas).
 
 
 ### <a name="stemming"></a> Les variations des mots sont ignorées (stemming)
@@ -120,9 +137,11 @@ La liste complète des noms de champs que vous pouvez utiliser dans les requête
 Un champ spécifique peut également être indiqué pour une recherche par expression. Par exemple, la requête `title:"rapport d'activités"` recherchera l'expression uniquement dans le champ `title`. Dans ce cas, les parenthèses ne sont pas nécessaires, l'expression étant considérée comme un terme unique. Mais si vous voulez rechercher plusieurs expressions au sein d'un même champ, vous pouvez les utiliser. Par exemple : `title:("ateliers pédagogiques" "rapport d'activités")`
 
 
-### <a name="operators"></a> Combiner les termes avec des opérateurs
+### <a name="operators"></a> Rechercher plusieurs termes
 
-**Par défaut**
+Pour rechercher plusieurs termes, il suffit de les mettre les uns à la suite des autres. Par exemple : `rapport "ateliers pédagogiques" 2015`. Les différents termes recherchés sont alors combinés pour rechercher les documents les plus pertinents.
+
+**Combinatoire par défaut**
 
 Si votre requête comporte plusieurs termes et que vous ne spécifiez pas d'opérateurs, ceux-ci sont optionnels et le moteur classe les résultats par pertinence en privilégiant d'abord les documents qui contiennent tous les termes indiqués, puis ceux qui contiennent plusieurs des termes indiqués et enfin ceux qui ne contiennent qu'un seul des termes.
 
@@ -234,7 +253,7 @@ Exemple : `statut:[brouillon to publié]`
 
 
 
-### <a name="stopwords"></a> Gestion des mots vides
+### <a name="stopwords"></a> Mots vides
 
 *Version courte :*
 - les mots-vides (`le`, `la`, `les`, `de`, `du`...) ne sont pas supprimés et sont pris en compte dans les requêtes.
@@ -312,3 +331,13 @@ Utilisable pour les expressions (`"john smith"^2`) et pour les groupes parenthé
 En bref : Pas de gestion de synonymes pour le moment.
 
 Prévu pour plus tard : possibilité, pour chaque champ, de définir une liste de synonymes (ES contient tout ce qu'il faut pour gérer ça).
+
+
+### <a name="credits"></a> Crédits
+
+Auteur : Daniel Ménard - Docalist
+
+Ce document est basé en partie sur l'information qui figure dans les documents suivants :
+- [Elasticsearch - The Definitive Guide](http://www.elasticsearch.org/guide/en/elasticsearch/guide/current/index.html)
+- [Elasticsearch reference   1.4](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/index.html)
+
