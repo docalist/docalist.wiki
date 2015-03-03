@@ -1,12 +1,9 @@
-### <a name="intro"></a> Introduction
+> Ce document est un guide de référence : si vous voulez juste un aperçu rapide de la syntaxe à utiliser dans vos requêtes, consultez le document [**aide à la recherche**](Aide-à-la-recherche).
 
-Le moteur de recherche reconnaît des équations de recherche dont la syntaxe est très proche de celle utilisée sur des moteurs de recherche généralistes tels que Google, Bing ou Yahoo.
-
-La syntaxe utilisée permet de formuler des recherches de la plus simple (quels sont les documents qui contiennent tel mot ?) à la plus élaborée (quels sont les articles publiés dans la revue Science entre 2010 et 2015 qui traitent de tel sujet ?).
 
 ### <a name="toc"></a> Sommaire
 
-- [Référence rapide](#quickref)
+- [Introduction](#intro)
 - [Rechercher un terme](#term)
 - [Les variations des mots sont ignorées (stemming)](#stemming)
 - [Troncature et joker](#wildcard)
@@ -24,28 +21,13 @@ La syntaxe utilisée permet de formuler des recherches de la plus simple (quels 
 - [Synonymes](#synonyms)
 - [Crédits](#credits)
 
-### <a name="quickref"></a> Référence rapide
 
-| Pour..                                   | Taper...                                                                                         |
-|------------------------------------------|--------------------------------------------------------------------------------------------------|
-| Rechercher un mot                        | `atelier` (insensible aux accents, à la casse des caractères et aux variations)                  |
-| Rechercher une expression                | `"rapport d'activités"`                                                                          |
-| Caractère joker                          | `renau?`, `a?e?ie?`                                                                              |
-| Troncature                               | `renau*`, `a*ier`                                                                                |
-| Spécifier le champ recherché             | `title:atelier`, `title:(atelier pédagogique)`, `title:"atelier pédagogique"`                    |
-| Rendre un terme obligatoire              | `+rapport`,  `+"atelier pédagogique" +(synthèse 2015)`                                           |
-| Exclure un terme                         | `-rapport`,  `-"atelier pédagogique" -(synthèse 2015)`                                           |
-| Combinatoire par défaut                  | Termes requis + 75% des termes optionnels                                                        |
-| Rechercher tous les documents            | `*`                                                                                              |
-| Rechercher les champs renseignés         | `_exists_:title`                                                                                 |
-| Rechercher les champs vides              | `_missing_:content`                                                                              |
-| Recherche par plages de valeurs          | `ref:>10`, `ref:>=10`, `ref:<10`, `ref:<=10`, `ref:[10 TO 20]`, `ref:[* TO 20]`, `ref:[10 TO *]` |
-| Mots-vides                               | Pas de mots-vides, tous les mots sont pris en compte (pour le moment).                           |
-| Recherche d'expression régulières        | `title:/p[ade]+gogi(qu)e/`                                                                   |
-| Recherche floue                          | `arport~`, `arport~3`                                                                            |
-| Recherche par proximité                  | `"rapport d'activité"~2`                                                                         |
-| Donner de l'importance à certains termes | `atelier^2 pédagogie`, `"atelier pédagogie"^2`, `(atelier pédagogie)^4`                          |
-| Synonymes                                | Pas de gestion de synonymes (pour le moment).                                                    |
+
+### <a name="intro"></a> Introduction
+
+Le moteur de recherche reconnaît des équations de recherche dont la syntaxe est très proche de celle utilisée sur des moteurs de recherche généralistes tels que Google, Bing ou Yahoo.
+
+La syntaxe utilisée permet de formuler des recherches de la plus simple (quels sont les documents qui contiennent tel mot ?) à la plus élaborée (quels sont les articles publiés dans la revue Science entre 2010 et 2015 qui traitent de tel sujet ?).
 
 
 
