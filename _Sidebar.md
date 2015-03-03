@@ -2,7 +2,7 @@
 - [Syntaxe des requêtes](Aide-à-la-recherche)
   - [Aide rapide](Aide-à-la-recherche)
   - [Guide de référence](Syntaxe-des-requêtes)
-  - Liste des champs interrogeables
+  - [Liste des champs interrogeables](Liste-des-champ-interrogeables)
   - [Champs de recherche par défaut](Champs-de-recherche-par-défaut)
-- Indexation
+- [Indexation](Types-d'indexation)
   - [Types d'indexation](Types-d'indexation)
