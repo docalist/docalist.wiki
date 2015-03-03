@@ -1,6 +1,6 @@
 > Ce document détaille les différents indexeurs utilisés par docalist.
 
-> Remarque : document à réviser une fois que le ticket #241 sera fermé.
+> Remarque : document à réviser une fois que le [ticket #241](https://github.com/daniel-menard/prisme/issues/241) sera fermé.
 
 ### <a name="toc"></a> Sommaire
 
