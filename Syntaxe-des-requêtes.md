@@ -63,7 +63,7 @@ Avant de lancer la recherche, le moteur **normalise les termes** afin de ne pas 
 
   - Un traitement appelé *stemming* (cf. [plus bas](#stemming)) est également appliqué à chaque terme afin de ne pas tenir compte des variations des mots (féminin/masculin, singulier/pluriel...)
 
-Au final, le terme recherché est ramené à une forme de base en minuscules non accentuées. La recherche consiste alors à rechercher tous les documents qui contiennent des mots ayant la même forme de base.
+Les traitements effectués dépendent de la [façon dont le champ est indexé](Types-d%27indexation), mais au final, le terme recherché est ramené à une forme de base en minuscules non accentuées. La recherche consiste alors à rechercher tous les documents qui contiennent des mots ayant la même forme de base.
 
 
 
