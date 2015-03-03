@@ -4,3 +4,5 @@
   - [Guide de référence](Syntaxe-des-requêtes)
   - Liste des champs interrogeables
   - [Champs de recherche par défaut](Champs-de-recherche-par-défaut)
+- Indexation
+  - [Types d'indexation](Types-d'indexation)
