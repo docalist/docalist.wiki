@@ -30,7 +30,7 @@ Avant de lancer la recherche, le moteur **normalise les termes** afin de ne pas 
 
   - Les [signes diacritiques](http://fr.wikipedia.org/wiki/Diacritique) (accents, tréma, cédille, tilde...) sont supprimés : `â` devient `a`, `ç` devient `c`, `ñ` devient `n`, etc.
 
-  - Les [ligatures](http://fr.wikipedia.org/wiki/Ligature_%28%C3%A9criture%29) et des caractères possédant plusieurs représentations sont normalisés : `œ` est remplacé par `oe`, `æ` est remplacé par `ae`, `ß` est remplacé par `ss`, `Þ` est remplacé par `th`, etc.
+  - Les [ligatures](http://fr.wikipedia.org/wiki/Ligature_%28%C3%A9criture%29) et les caractères possédant plusieurs représentations sont normalisés : `œ` est remplacé par `oe`, `æ` est remplacé par `ae`, `ß` est remplacé par `ss`, `Þ` est remplacé par `th`, etc.
 
   - Les [élisions](http://fr.wikipedia.org/wiki/%C3%89lision) (par exemple le `l'` dans `l'appel` ou le `qu'` dans `qu'importe`) sont supprimées.
 
@@ -57,23 +57,24 @@ Ce traitement est fait à la fois lors de l'indexation des documents et lors de 
 Ainsi, pour une recherche contenant les mots `atelier` et `pédagogique`, les termes effectivement recherchés seront `atelier` et `pedagog`, ce qui permettra de trouver des documents contenant `atelier` (au singulier ou au pluriel) et `pédagogie`, `pédagogique`, `pédagogue`, `pédagogiquement`, etc.
 
 Remarques : 
-- Lorsqu'un terme est recherché à la fois sur des champs avec et sans steming, le moteur de recherche réécrit la requête en interne pour n'appliquer le stemming que sur les champs concernés. Par exemple la recherche `boulanger` exécutera une requête du style `title:boulang | author:boulanger | ...` (i.e. le stemming est appliqué pour `title` mais pas pour `author`).
+- Lorsqu'un terme est recherché à la fois sur des champs avec et sans stemming, le moteur de recherche réécrit la requête en interne pour n'appliquer le stemming que sur les champs concernés. Par exemple la recherche `boulanger` exécutera une requête du style `title:boulang | author:boulanger | ...` (i.e. le stemming est appliqué pour `title` mais pas pour `author`).
 - Le stemming est également appliqué lorsque vous faites une recherche par expression (`title:"ateliers pédagogiques"` recherche `title:"ateli pedagog"`). C'est différent du comportement de Google ou Yahoo dans lequel les guillemets doubles servent à la fois à indiquer une recherche par expression et à désactiver les traitements avancés.
 
 Notes internes :
 - Il existe plusieurs algorithmes de stemming plus ou moins "agressifs". Un stemming trop poussé conduit à générer du bruit dans les réponses obtenues. Docalist-search utilise le stemming "light" développé par [Jacques Savoy](http://dl.acm.org/citation.cfm?id=1141523) qui est considéré comme le [meilleur compromis](http://gibrown.com/2013/05/01/three-principles-for-multilingal-indexing-in-elasticsearch/).
 - Actuellement, la langue "français" est fixée en dur dans les mappings et on ne peut pas la changer.
 - De même, il faudrait pouvoir choisir le stemmer utilisé (french, light_french, minimal_french). [Liste complète içi](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis-stemmer-tokenfilter.html).
-- Seul les stemmes sont stockés dans les index.
-- Pour cette raison, on ne peut pas désactiver le stemming dans une requête.
+- Seul les stemmes sont stockés dans les index. Pour cette raison, on ne peut pas désactiver le stemming dans une requête.
 - Si on stockait les deux (mot d'origine et stemme), probablement dans deux champs différents (title et title.raw par exemple), cela permettrait [d'améliorer la pertinence](http://www.elasticsearch.org/guide/en/elasticsearch/guide/current/using-language-analyzers.html).
-- Et du coup le stemming pourrait être désactivé en changeant le nom du champ interrogé (`title:atelier` -> stemming, `title:atelier` -> pas de stemming).
+- Et du coup le stemming pourrait être désactivé en changeant le nom du champ interrogé (`title:atelier` -> stemming, `title.raw:atelier` -> pas de stemming).
 - A étudier et à élucider : le stemming utilisé a également pour effet de modifier certains mots (rapport -> raport). Voir si c'est normal et si c'est documenté.
 
 
 ### <a name="wildcard"></a> Troncature et joker
 
-Dans chaque [terme recherché](#term), des caractères jokers peuvent être utilisés pour remplacer un (`?`) ou plusieurs (`*`) caractères. Ces jokers sont pratiques lorsque vous avez un doute sur l'orthographe d'un terme (renaud ou renaut : `renau?`) ou pour lancer une recherche sur plusieurs mots en utilisant un seul terme (troncature : `renau*`).
+Dans chaque [terme recherché](#term), des caractères jokers peuvent être utilisés pour remplacer un (`?`) ou plusieurs (`*`) caractères. 
+
+Ces jokers sont pratiques lorsque vous avez un doute sur l'orthographe d'un terme (renaud ou renaut : `renau?`) ou pour lancer une recherche sur plusieurs mots en utilisant un seul terme (troncature : `renau*`).
 
 Les caractères jokers peuvent être utilisés n'importe où (au début, au milieu ou à la fin des termes) et vous pouvez utiliser plusieurs jokers au sein d'un même terme :`atel*`, `a*ier`, `*lier`, `a?e?ie*`, etc.
 
