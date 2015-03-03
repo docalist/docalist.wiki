@@ -1,4 +1,4 @@
-## Syntaxe des équations de recherche
+### <a name="intro"></a> Introduction
 
 Le moteur de recherche reconnaît des équations de recherche dont la syntaxe est très proche de celle utilisée sur des moteurs de recherche généralistes tels que Google, Bing ou Yahoo.
 
