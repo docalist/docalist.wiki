@@ -1,4 +1,4 @@
-Le tableau suivant est une aide rapide sur la syntaxe à utiliser dans les requêtes de recherche docalist. Pour plus d'informations, consultez le [guide complet](Syntaxe-des-requêtes).
+> Le tableau suivant est une aide rapide sur la syntaxe à utiliser dans les requêtes de recherche docalist. Pour plus d'informations, consultez le [**guide complet**](Syntaxe-des-requêtes).
 
 | Pour..                                   | Saisissez...                                                                                         |
 |------------------------------------------|--------------------------------------------------------------------------------------------------|
