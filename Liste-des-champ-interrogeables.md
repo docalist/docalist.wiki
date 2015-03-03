@@ -70,7 +70,7 @@ Pour chaque champ, le tableau indique le nom de champ à utiliser, le [type d'in
 | `error`                | [default-fr](Types-d'indexation#text-fr)                                         |                                                                                                                                                            |
 | `error.filter`         | [filter](Types-d'indexation#filter)                                              |                                                                                                                                                           |
 
-> Remarque : les champs suivants ne sont [pas indexés](Types-d'indexation#) : 
+> Remarque : les champs suivants ne sont [pas indexés](Types-d'indexation#notindexed) : 
 - posttytpe
 - password
 - parent
