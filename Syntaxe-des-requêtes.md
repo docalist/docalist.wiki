@@ -193,7 +193,7 @@ Le moteur de recherche gère également les opérateurs booléens classiques `AN
 - `OR` (ou `||`) : combine deux termes en "ou et les rend optionnels (coordination de termes)
 - `NOT` (ou `AND NOT`, ou `!` ) : rend un terme interdit (exclusion de termes)
 
-L'usage de ces opérateurs classiques est **déconseillé** car leur utilisation est *beaucoup plus compliquée à maîtriser* que `+` et `-` :
+<a name="avoidbool"></a>L'usage de ces opérateurs classiques est **déconseillé** car leur utilisation est *beaucoup plus compliquée à maîtriser* que `+` et `-` :
 
 - De manière générale, les opérateurs `+` et `-` n'affectent que le terme, l'expression ou le groupe parenthésé qui suit.
 - Les opérateurs classiques, au contraire, affectent à la fois l'opérande qui précède et l'opérande qui suit.
