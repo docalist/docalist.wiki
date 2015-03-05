@@ -144,7 +144,7 @@ Cette approche est très manichéenne : tous les termes sont requis ou tous les
 
 Docalist-search utilise une approche plus souple qui permet de requérir *la plupart des termes optionnels*. Cette approche permet d'avoir quasiment les mêmes résultats que si on croisait en "et", mais autorise un peu de flou en trouvant également les documents qui ne comportent pas certains des termes optionnels présents dans la requête.
 
-> Ce paramétre ne concerne que les termes optionnels : les termes requis (`+terme`) ou exclus (`-terme`) ne sont pas concernés (cf. ci-dessous).
+> Ce paramêtre ne concerne que les termes optionnels : les termes requis (`+terme`) ou exclus (`-terme`) ne sont pas concernés (cf. ci-dessous).
 
 Concrètement, le moteur utilise un pourcentage (`minimum_should_match=75%`) qui détermine dynamiquement le nombre de termes optionnels qui doivent figurer dans un document pour que celui-ci apparaisse dans la liste des réponses.
 
@@ -200,7 +200,7 @@ Le moteur de recherche gère également les opérateurs booléens classiques `AN
 - De ce fait, il faut tenir compte de la précédence des opérateurs (`NOT` est prioritaire sur `AND` qui est lui-même prioritaire sur `OR`) et utiliser des groupes parenthésés lorsqu'on veut modifier la précédence par défaut.
 - Enfin, les opérateurs `+` et `-` ont un plus grand "pouvoir d'expression" que les opérateurs classiques : une équation écrite avec les opérateurs classiques peut facilement être réécrite en utilisant les opérateurs `+` et `-` alors que l'inverse n'est pas toujours vrai.
 
-
+> Remarque : [cet article (en anglais)](https://lucidworks.com/blog/why-not-and-or-and-not/) explique en détail pourquoi il est préférable d'utiliser les opérateurs préfixes.
 
 ### <a name="matchall"></a> Rechercher tous les documents
 
