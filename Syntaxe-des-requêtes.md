@@ -142,6 +142,10 @@ Beaucoup de moteurs utilisent la notion **d'opérateur par défaut** qui permet 
 
 Cette approche est très manichéenne : tous les termes sont requis ou tous les termes sont optionnels.
 
+
+> !!! Ce qui suit n'est plus vrai : [cf. ticket 246](https://github.com/daniel-menard/prisme/issues/246).
+
+
 Docalist-search utilise une approche plus souple qui permet de requérir *la plupart des termes optionnels*. Cette approche permet d'avoir quasiment les mêmes résultats que si on croisait en "et", mais autorise un peu de flou en trouvant également les documents qui ne comportent pas certains des termes optionnels présents dans la requête.
 
 > Ce paramêtre ne concerne que les termes optionnels : les termes requis (`+terme`) ou exclus (`-terme`) ne sont pas concernés (cf. ci-dessous).
